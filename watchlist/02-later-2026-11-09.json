@@ -1,0 +1,16 @@
+[
+  {
+    "source": "bizbuysell",
+    "listing_category": "business",
+    "listing_id": 8000002,
+    "price": 350000,
+    "cash_flow": null
+  },
+  {
+    "source": "bizbuysell",
+    "listing_category": "business",
+    "listing_id": 8000001,
+    "price": 540000,
+    "cash_flow": 120000
+  }
+]

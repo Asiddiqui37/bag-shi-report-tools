@@ -1,0 +1,43 @@
+# Compare BizBuySell exports by price and cash flow
+
+A business just dropped its asking price by **$60,000**. Each dollar of reported annual cash flow now costs **12.5% more**. What changed?
+
+| Fictional listing | Earlier | Later | Change |
+| --- | ---: | ---: | ---: |
+| Asking price | $600,000 | $540,000 | −10% |
+| Annual cash flow | $150,000 | $120,000 | −20% |
+| Asking price ÷ annual cash flow | 4.0× | 4.5× | +12.5% |
+
+At the original cash flow, the lower price would have brought the multiple down to **3.6×**. Updating cash flow adds **0.9×**. That more than offsets the 0.4× drop from price alone.
+
+## Try the free offline watchlist tool
+
+[**Download the watchlist starter ZIP**](https://github.com/Asiddiqui37/bag-shi-report-tools/releases/download/watchlist-v1.0.0/Bag-Shi-Watchlist-Starter.zip) · [Read the setup guide](watchlist/START-HERE.md) · [View the source](watchlist/Watchlist-Preview.html)
+
+1. Extract the ZIP and open `Watchlist-Preview.html` in Chrome. The preview runs locally without an account.
+2. Choose **shahidirfan · JSON** and **Try sample files**. The two fictional listings change order. The tool matches by ID, and only one has cash flow on both dates.
+3. Choose **Inspect the JSON**. Confirm that the same short alias follows each listing. Keep the private alias map on your device. Never post it to GitHub.
+4. For your own watchlist, use two complete, authorized exports from one source. If the figures have not changed, skip the report.
+
+The starter accepts prepared CSV or six documented JSON layouts. Use comparable periods, consistent filters and the same definition of annual cash flow. Check missing fields before comparing. The [field guide](watchlist/START-HERE.md#prepare-your-own-exports) covers each layout and the optional inactive n8n workflow.
+
+### Check another pair in a spreadsheet
+
+[Two price cuts · fictional JSON](watchlist/two-price-cuts.json) starts with two listings at $360,000 and annual cash flow of $90,000 each. Both asking prices fall to $324,000.
+
+| Listing | Later cash flow | Formula | New multiple | Earlier multiple |
+| --- | ---: | --- | ---: | ---: |
+| A | $108,000 | `=324000/108000` | 3.0× | 4.0× |
+| B | $72,000 | `=324000/72000` | 4.5× | 4.0× |
+
+The higher multiple tells you which cash flow change to investigate. It cannot explain why cash flow changed, verify a seller’s figures or determine fair value.
+
+## Compare a full watchlist
+
+[Read the worked example on Apify for free](https://apify.com/siddiquiswager/business-watchlist-price-change-report/examples/business-price-cut-cash-flow-multiple). To compare up to 500 listings per snapshot, review the prepared JSON, then replace the entire input in [Business for Sale Price Tracker & Cash Flow Multiples](https://apify.com/siddiquiswager/business-watchlist-price-change-report). Use the report JSON only. The two-price-cut file above is already in report format. A run sends the input to Apify.
+
+**Bag Shi publishes the optional report and may earn from paid runs.** Each completed comparison costs **$0.50**, including samples and reports with no findings. Check the current price before running. Other services can have separate charges. The offline tool never starts an Apify run.
+
+### Next week
+
+Keep the later snapshot and alias map privately. Pair that snapshot with the next complete export. Reuse the same aliases, review any missing records and compare only when the data warrants it. A listing disappearing from a file does not establish a sale.

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-jZJdCTL8LG9HLBKOV2626iV9fG64xf5L/849zMyTTMg='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="See how a lower asking price can mean a higher cash flow multiple. Prepare two spreadsheet or BizBuySell JSON exports locally before ordering a comparison on Apify.">
+<title>Compare business watchlists · Bag Shi</title>
+<style>:root{--paper:#fdfaf5;--ink:#0b301d;--link:#074327;--panel:#0d3923;--body:#19271f;--mint:#b9d8b9;--peach:#ffc18b;--rule:#19472f;--gap:clamp(18px,3.6vw,50px);--base:clamp(16px,1.7vw,24px);--serif:Georgia,'Times New Roman',serif;font:var(--base)/1.44 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:auto;width:min(94%,1340px);padding:0 0 22px}h1,h2,p,figure,dl,dd{margin:0}
+button,input,a,summary{font:inherit;color:var(--link)}button,summary,a{cursor:pointer}button{padding:0;border:0;background:none}
+a,.link,summary,.choose{text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover,.link:hover,summary:hover{color:#8a400c}a:focus-visible,button:focus-visible,summary:focus-visible,.file:focus-within,[tabindex]:focus-visible{outline:3px solid #b8732a;outline-offset:4px}
+header,footer,.row,.actions,.files,.downloads,.brand,.mark,.file,.bar{display:flex;align-items:center}
+header{padding:clamp(18px,2vw,28px) 1.2%;border-bottom:2px solid var(--rule);gap:2.7%}
+header a{margin-left:auto;text-decoration:none;font-weight:500}header a:hover{text-decoration:underline}
+.brand{font:bold clamp(25px,3.35vw,47px)/1 var(--serif);gap:.45em;letter-spacing:-.035em;white-space:nowrap}
+.mark{gap:.11em;align-items:end;height:.93em}.mark i{width:.28em;background:var(--link);height:42%}.mark i:nth-child(2){height:70%}.mark i:last-child{height:100%}
+.sub{font:clamp(18px,2.1vw,30px)/1 var(--serif);padding-left:2.3%;border-left:2px solid}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:2.8%;align-items:center;padding:calc(.82 * var(--gap)) 0 var(--gap)}
+h1{font:bold clamp(32px,4.83vw,69px)/1.08 "Times New Roman",Times,serif;letter-spacing:-.032em}
+p{color:var(--body)}.demo p{margin-top:1.08em}.demo p strong{font-weight:500}
+summary{list-style:none;display:inline-flex;align-items:center;font-weight:600;gap:.6em}summary::-webkit-details-marker{display:none}
+summary:after{content:'+'}details[open]>summary:after{content:'−'}
+#math{margin-top:1.08em}#math p,#math dl,.format p,.downloads{font-size:.83rem;margin-top:.7em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;font-variant-numeric:tabular-nums}dt{font-weight:bold}
+figure{background:var(--panel);padding:4.3% 5.2% 4.8%;border-radius:.62rem;color:var(--paper);font-variant-numeric:tabular-nums}
+figcaption{text-transform:uppercase;font-weight:700;font-size:1.06rem;line-height:1.25;letter-spacing:.047em;margin-bottom:1.08em}
+.bar{font-weight:650;line-height:1.42;position:relative;margin:.84em 0}
+.bar span{position:absolute;left:17.8%;height:90%;width:59.56%;background:var(--mint)}
+.bar.plus span{background:var(--peach);width:67%}
+.bar b{position:absolute;top:50%;transform:translateY(-50%);left:calc(100% + .48em);font-size:1.1em;font-weight:650}
+.rule{height:1px;margin:1.16em 0 1.04em;background:#cbd9cb}table{width:100%;border-collapse:collapse;font-size:.98em}
+td,th{padding:.27em .05em;border-block:1px solid #cad9c9}th{text-align:left;width:31.5%}td{text-align:center;border-left:1px solid #a5b7a8}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prep{border-block:2px solid var(--rule);padding:var(--gap) 0 calc(var(--gap)*.68)}
+.row,footer{justify-content:space-between;gap:18px}h2{font-size:clamp(28px,3.82vw,54px);line-height:1.12;letter-spacing:-.038em;color:var(--panel)}
+.row button{font-weight:600}.prep>p{margin-top:.39em;color:#332f2b;font-size:1.05rem}
+.files{gap:1.5%;margin:1.18rem 0 1.32rem}.file{flex:1;min-width:0;border:1.5px solid var(--rule);position:relative;border-radius:5px;padding:.7em 1.12em;gap:1em;cursor:pointer;min-height:3.15em}
+.file:hover,.file.chosen{background:#edf3e9}.file svg{width:1.54em;height:1.54em;flex:none;stroke:currentColor;stroke-width:1.9;fill:none}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.label{min-width:0;line-height:1.25;font-weight:600}.label small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:.72em;white-space:nowrap;font-weight:400}
+.choose{margin-left:auto;white-space:nowrap;font-size:.87em}
+.actions{gap:.8em 1.3em;flex-wrap:wrap}.solid{font-weight:650;color:#fff;background:var(--link);padding:.53em 2.5em;line-height:1.38;border-radius:6px;min-height:44px}.solid:hover{background:#0e5d3b}
+.solid:disabled{opacity:.65;cursor:wait}.actions span{font-size:.85em;color:#645f58}
+.format{margin-top:1.05em}.format summary,.actions .link,.actions a{font-size:.84em}.downloads{gap:1.6em}
+footer{padding: .72rem 0;font-size:1.02em}footer button{font-size:.94em}
+#message{font-weight:650;margin:1em 0 0;padding:.65em .9em;background:#e3efdf;border-left:4px solid var(--link)}
+#message.error{background:#ffeadf;color:#783018;border-color:#a83205}
+#output{font-size:.9em;margin-top:.8em}#output details{margin:.8em 0}#output pre{padding:1em;font-size:.82em;overflow:auto;background:white;max-height:14em}
+#notice,#downloadNote{font-size:.82em}#notice{display:block;margin-top:.6em}
+[hidden]{display:none!important}
+@media(max-width:930px){body{width:92%}.demo{gap:3.5%}h1{font-size:4.67vw}.bar span{left:21%;width:56%}.bar.plus span{width:63%}figure{font-size:1.68vw}#math p,#math dl,.format p,.downloads{font-size:.95rem}}
+@media(max-width:740px){body{width:auto;padding:0 5vw 16px}.sub{display:none}header{padding-inline:0}header a{font-size:.88rem}.demo{display:block;padding-top:1.7em}.demo p{margin-top:.8em}h1{font-size:clamp(26px,9.3vw,54px);letter-spacing:-.033em}#math{margin-top:.75em}figure{margin-top:1.4rem;font-size:clamp(13px,3.7vw,21px);padding:1.22em}.file{width:100%}.files{display:grid;gap:.65rem;margin:1.1em 0}.actions{gap:.8em}.prep{padding-block:1.5em}.row{flex-wrap:wrap;gap:.45em}.prep>p{font-size:1rem}.solid{padding-inline:1.3em}.actions span{flex:1;min-width:115px}footer{font-size:.96em;flex-wrap:wrap;gap:8px}.format summary{font-size:.95em}#math dl{grid-template-columns:auto 1fr;gap:.25em .7em}.label small{max-width:35vw}.file svg{width:1.28em}.file{gap:.6em;padding:.85em}.bar span{left:18%;width:57.78%}.bar.plus span{width:65%}}
+@media(max-width:375px){header a{font-size:12px}.brand{font-size:22px}.bar span{left:21%;width:54.22%}.bar.plus span{width:61%}#math dl{font-size:.84rem}.choose{font-size:.81em}.file{padding-inline:.6em}}
+.source{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:1rem 0 .35rem}
+.source label,legend{font-weight:650}
+.source span,#verification,#instructions,#private{font-size:max(.82rem,15px)}
+#help{overflow-wrap:anywhere}
+select,.pairs input{font:inherit;line-height:1.25;color:var(--link);background:#fffefa;border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:.38em .68em;min-width:0;max-width:100%}
+select{cursor:pointer;font-size:max(.88rem,16px)}
+select:focus-visible,.pairs input:focus-visible{outline:3px solid #b8732a;outline-offset:3px}
+#instructions,#private{border-radius:8px;padding:.9rem 1.05rem;background:#ebf3e7;margin-top:.7rem}
+#instructions code{display:block;overflow-wrap:anywhere;margin:.38em 0;font-weight:600}
+#instructions p:last-child,#reuse{margin-top:.45rem}
+#verification,.pairs,.confirm{margin-bottom:1rem}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:1.5%}
+.pairs fieldset{display:grid;grid-template-columns:1.12fr 1fr;gap:1rem;min-width:0;padding:.5em 1em .94em;border:1px solid #92a695;border-radius:6px;margin:0}
+.pairs label{display:grid;gap:.22rem;min-width:0}
+.pairs input{box-sizing:border-box;width:100%;font-size:max(.82rem,16px)}
+.confirm{display:flex;gap:.6em;align-items:start;cursor:pointer}
+.confirm input{margin:.2em 0;min-width:20px;height:20px;accent-color:var(--link)}
+#returning{margin-top:.64em}
+#returning input{display:block;max-width:100%;margin:.75em 0}
+#private{background:#fff0da;color:#503208}
+#private h3{margin:0 0 .32em;font-size:1.12em}#private p{color:inherit}
+#private .downloads{flex-wrap:wrap;font-weight:650;gap:.7em 1.4em}
+#reuse{font-weight:600}
+@media(max-width:900px){.pairs{grid-template-columns:1fr;gap:12px}.source span{flex-basis:100%}}
+@media(max-width:540px){.source{display:grid;gap:8px}.source select{width:100%}.pairs fieldset{gap:9px;padding:.6em .65em .95em;grid-template-columns:minmax(135px,1.32fr) 1fr}.pairs input{padding:.4em .22em}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Bag Shi</div>
+  <span class="sub">Watchlist preview</span>
+  <a href="https://apify.com/siddiquiswager/business-watchlist-price-change-report/examples/business-price-cut-cash-flow-multiple" target="_blank" rel="noreferrer noopener">View Apify example ↗</a>
+</header>
+<main>
+  <section class="demo" aria-labelledby="headline">
+    <div>
+      <h1 id="headline">The price fell $60,000.<br>The multiple went up.</h1>
+      <p>Cash flow fell twice as fast as the asking price. The buyer now pays <strong>12.5% more</strong> for each dollar of reported cash flow.</p>
+      <details id="math"><summary>Show the math</summary>
+        <p>Divide asking price by annual cash flow. The asking price fell 10%, while reported annual cash flow fell 20%.</p>
+        <dl><dt>Earlier</dt><dd>$600,000 ÷ $150,000 = 4.0×</dd>
+        <dt>Later</dt><dd>$540,000 ÷ $120,000 = 4.5×</dd>
+        <dt>Change</dt><dd>(4.5 ÷ 4.0 − 1) × 100 = 12.5%</dd></dl>
+        <p>At the old cash flow the new price would be 3.6×. Check why cash flow changed and whether both figures cover comparable periods.</p>
+      </details>
+    </div>
+    <figure>
+      <figcaption>Fictional listing &nbsp;A01</figcaption>
+      <div class="bar">Earlier<span><b>4.0×</b></span></div>
+      <div class="bar plus">Later<span><b>4.5×</b></span></div>
+      <div class="rule"></div>
+      <table>
+        <caption class="visually-hidden">Earlier and later values in US dollars</caption>
+        <thead class="visually-hidden"><tr><th>Metric</th><th>Earlier</th><th>Later</th></tr></thead>
+        <tbody><tr><th scope="row">Asking price</th><td>$600,000</td><td>$540,000</td></tr>
+        <tr><th scope="row">Cash flow</th><td>$150,000</td><td>$120,000</td></tr></tbody>
+      </table>
+    </figure>
+  </section>
+  <section class="prep" aria-labelledby="prep-title">
+    <div class="row"><h2 id="prep-title">Prepare your watchlist</h2>
+     <button class="link" id="sample">Try sample files</button>
+    </div>
+    <p>Check two CSV files or BizBuySell exports on this device. Nothing is uploaded.</p>
+    <div class="source">
+      <label for="provider">Export format</label>
+      <select id="provider">
+        <option value="csv">Prepared CSV</option>
+        <optgroup label="BizBuySell · Apify exports"><option value="shahidirfan">shahidirfan · JSON</option><option value="parsebird">parsebird · JSON</option><option value="fatihtahta">fatihtahta · JSON</option><option value="scrapesage">scrapesage · JSON</option><option value="abotapi">abotapi · JSON</option><option value="memo23">memo23 · JSON</option></optgroup>
+      </select>
+      <span id="help">Choose an Apify source for JSON.</span>
+    </div>
+    <div id="instructions" hidden>
+      <p>Use two complete JSON exports from this provider. In Apify, select these fields and omit personal data.</p>
+      <code id="columns"></code>
+      <p>Enter the total from each original dataset. A file with only changed listings can make others look missing.</p>
+    </div>
+    <div class="files"><label class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15v6h20v-6M12 16V2M6 8l6-6 6 6"/></svg><span class="label">Earlier <span id="earlier-type">CSV</span><small id="earlier-name"></small></span><span class="choose" id="earlier-choose">Choose file</span><input aria-label="Earlier CSV" id="earlier" type="file" accept=".csv,text/csv"></label><label class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15v6h20v-6M12 16V2M6 8l6-6 6 6"/></svg><span class="label">Later <span id="later-type">CSV</span><small id="later-name"></small></span><span class="choose" id="later-choose">Choose file</span><input aria-label="Later CSV" id="later" type="file" accept=".csv,text/csv"></label></div>
+    <div id="verification" hidden>
+      <div class="pairs">
+        <fieldset><legend>Earlier export</legend>
+          <label>Date<input id="date0" type="date"></label>
+          <label>Total listings<input id="count0" type="number" min="1" max="500" inputmode="numeric"></label>
+        </fieldset>
+        <fieldset><legend>Later export</legend>
+          <label>Date<input id="date1" type="date"></label>
+          <label>Total listings<input id="count1" type="number" min="1" max="500" inputmode="numeric"></label>
+        </fieldset>
+      </div>
+      <label class="confirm"><input type="checkbox" id="confirm"><span>Both files cover the same full watchlist in USD, with comparable annual cash flow where reported.</span></label>
+      <details class="format" id="returning"><summary>Returning buyer? Reuse your private ID map</summary>
+        <p>Load the map saved last time so the same listings keep their aliases. Without it, a new set of aliases starts here. Keep this map off Apify and out of your weekly sheet.</p>
+        <input id="mapping" type="file" aria-label="Previous ID map" accept=".json,application/json">
+      </details>
+    </div>
+    <div class="actions">
+      <button id="check" class="solid">Check files</button>
+      <span>Free to check. $0.50 per completed report on Apify.</span>
+      <button id="clear" class="link" hidden>Clear files</button>
+    </div>
+    <div id="message" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <section id="private" hidden>
+      <h3>Keep your listing IDs private</h3>
+      <p>Only random aliases and amounts go into the report input. Save the map to look up each listing and use the same aliases next week. Keep it on your device.</p>
+      <div class="downloads">
+        <button class="link" id="saveMap">Save private ID map ↓</button>
+        <button class="link" id="weekCSV">Save later CSV for n8n ↓</button>
+      </div>
+      <p id="reuse"></p>
+    </section>
+    <section id="output" hidden aria-label="Checked watchlist">
+      <p id="next"></p>
+      <details><summary>Inspect the JSON</summary><pre id="json" tabindex="0"></pre></details>
+      <div class="actions">
+        <button class="solid" id="copy">Copy JSON</button>
+        <button class="link" id="save">Save JSON</button>
+        <a id="actor" href="https://apify.com/siddiquiswager/business-watchlist-price-change-report" target="_blank" rel="noopener noreferrer">Open Apify ↗</a>
+      </div>
+      <small role="status" id="notice"></small>
+    </section>
+    <details class="format" id="format"><summary id="formatTitle">CSV format and privacy</summary>
+      <div id="csvHelp">
+      <p>Use 1–500 authorized, anonymized listings per export. Include only the columns below. Keep the same scope and ID map in both files. Remove names, contacts, URLs, notes and confidential details. Use UTF-8 with plain positive USD amounts, no currency signs or thousands separators.</p>
+      <p><code>id</code> and <code>askingPrice</code> are required. Start IDs with a letter and keep them short, such as A01. Include <code>cashFlow</code> on both dates to compare multiples. Optional <code>status</code> uses letters, spaces and hyphens. Add <code>asOf</code> in YYYY-MM-DD format and <code>expectedRows</code> if available, repeating the date and independent source count on each row. Without these fields, verify order and completeness yourself.</p>
+      </div>
+      <p id="jsonHelp" hidden>Use authorized business listings only. Each file may contain 1–500 listings and up to 16 MB in UTF-8. This importer uses only source IDs, positive numeric asking prices and optional positive annual cash flow. It ignores descriptions and statuses. Keep confidential information out of exports. Check dates and accounting definitions at the source.</p>
+      <div class="downloads"><button class="link" id="pastFile">Earlier sample ↓</button><button class="link" id="currentFile">Later sample ↓</button></div>
+      <p>This page checks formatting and shared IDs, not the accuracy of the financial data. It stores nothing between sessions. If you copy or save the JSON, protect that copy. You choose whether to send it to Apify.</p>
+    </details>
+    <noscript>Enable JavaScript locally to check the files.</noscript>
+  </section>
+</main>
+<footer>
+ <strong>Weekly comparisons</strong>
+ <button class="link" id="workflow">Download n8n workflow ↓</button>
+</footer>
+<p id="downloadNote" role="status" hidden></p>
+<script>(function preview(prepare, samples, workflowBytes, profiles, exampleExports, convertExports) {
+  const get = id => document.getElementById(id);
+  const fields = ['earlier','later'];
+  let sampleMode=false, revision=0, ready='', converted=null;
+  const source=()=>Object.hasOwn(profiles,get('provider').value)?profiles[get('provider').value]:null;
+  const controls=['date0','count0','date1','count1','confirm','mapping'];
+  const today=()=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  function changeSource(){
+    const profile=source();
+    reset(true);
+    for (const key of fields) {
+      const kind=profile?'JSON':'CSV';
+      get(key+'-type').textContent=kind;
+      get(key).accept=profile?'.json,application/json':'.csv,text/csv';
+      get(key).ariaLabel=(key==='earlier'?'Earlier ':'Later ')+kind;
+    }
+    const provider=get('provider').value;
+    get('help').textContent=profile?provider+'/'+(provider==='memo23'?'apify-bizbuysell-cheerio':'bizbuysell-scraper'):
+      'Choose one of six BizBuySell formats for JSON.';
+    get('columns').textContent=profile?.fields||'';
+    for (const id of ['instructions','verification','jsonHelp']) get(id).hidden=!profile;
+    get('csvHelp').hidden=!!profile;
+    get('formatTitle').textContent=(profile?'JSON':'CSV')+' format and privacy';
+    get('returning').open=false;
+  }
+  function download(data,name,type) {
+    const a=document.createElement('a');
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    a.href=url; a.download=name; document.body.append(a);
+    a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function reset(clearFiles=false){
+    revision++; ready=''; converted=null;
+    get('private').hidden=true;
+    if(clearFiles||sampleMode){
+      controls.forEach(k=>{
+        get(k).disabled=false;
+        if(k==='confirm')get(k).checked=false;
+        else if(k!=='mapping'||clearFiles)get(k).value='';
+      });
+    }
+    sampleMode=false;
+    get('message').hidden=true; get('output').hidden=true; get('json').textContent='';
+    get('notice').textContent='';get('check').disabled=false;
+    for (const key of fields) {
+      if(clearFiles) get(key).value='';
+      label(key,get(key).files[0]?.name);
+    }
+    get('clear').hidden=![...fields,'mapping'].some(key=>get(key).files.length>0);
+  }
+  function label(key,name){
+    get(key+'-name').textContent=name||'';
+    get(key).closest('label').classList.toggle('chosen',!!name);
+    get(key+'-choose').textContent=name?'Replace':'Choose file';
+  }
+  function say(message,error=false){
+    const out=get('message');
+    out.hidden=false;out.textContent=message;out.classList.toggle('error',error);
+    out.focus({preventScroll:true});out.scrollIntoView({block:'nearest'});
+  }
+  async function file(key) {
+    const f=get(key).files[0];
+    if (!f) throw Error('Choose both '+(source()?'JSON':'CSV')+' exports or use the fictional sample pair.');
+    if(key==='mapping'&&f.size>1000000)throw Error('The ID map must be under 1 MB.');
+    if(source()&&f.size>16000000)throw Error('Each JSON file must be at most 16 MB. Select only the requested fields.');
+    if(!source()&&f.size>128000)throw Error('Each CSV must be at most 128 KB with up to 500 listings.');
+    try{return new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());}
+    catch{throw Error('Save the files as UTF-8 and select them again.');}
+  }
+  function evaluate(input){
+    const reserved=new Map(input.previous.map(r=>[r.id,r]));
+    const matched=input.current.filter(r=>reserved.has(r.id));
+    const metric=matched.filter(r=>r.cashFlow&&reserved.get(r.id).cashFlow);
+    const same=matched.length===input.previous.length && matched.length===input.current.length &&
+      matched.every(r=>{
+        const a=reserved.get(r.id);
+        return r.askingPrice===a.askingPrice && r.cashFlow===a.cashFlow &&
+          (r.status||'').toLowerCase()===(a.status||'').toLowerCase();
+      });
+    if(same){
+      say((source()?'The IDs, prices and cash flow match. ':'The listings match. ')+'Skip this comparison and save the $0.50.');
+      return;
+    }
+    const head=sampleMode?'Fictional sample ready. ':'Files checked. ';
+    const coverage=matched.length+' shared '+(matched.length===1?'ID':'IDs')+
+      ' out of '+input.previous.length+' earlier and '+input.current.length+' later listings.';
+    if(!metric.length) {
+      say(head+coverage+' No matched listing has cash flow in both files. Add it before comparing multiples.',true);
+    } else {
+      say(head+coverage+' Both cash flow figures are available for '+metric.length+'.');
+    }
+    get('next').textContent=(metric.length?'':source()?'You can still compare prices. ':'You can still compare prices and statuses. ')+
+      'Confirm both exports are complete and anonymized. Copy the JSON into the input editor on Apify only if you want the report. A completed run costs $0.50, even for the sample or zero findings.';
+    ready=JSON.stringify(input,null,2);get('json').textContent=ready;
+    get('output').hidden=false;
+    get('next').scrollIntoView({block:'nearest'});
+  }
+  async function check(){
+    if(converted){evaluate(converted.input);return;}
+    const start=++revision;
+    converted=null;get('private').hidden=true;
+    ready='';get('output').hidden=true;get('notice').textContent='';
+    get('message').hidden=true; get('json').textContent='';get('check').disabled=true;
+    try{
+      const profile=source();
+      const text=sampleMode?(profile?exampleExports(profile.shape):samples):await Promise.all(fields.map(file));
+      if(start!==revision)return;
+      if(!profile){evaluate(prepare(...text));return;}
+      const priorMap=get('mapping').files.length?await file('mapping'):null;
+      if(start!==revision)return;
+      converted=convertExports(text,{
+        provider:get('provider').value,dates: [get('date0').value,get('date1').value],
+        counts:[Number(get('count0').value),Number(get('count1').value)],
+        confirmed:get('confirm').checked,priorMap,asOf:today()
+      },profiles,prepare);
+      get('reuse').textContent=sampleMode?'Fictional IDs only. Start a fresh map for your own listings.':
+        priorMap?'Previous aliases reused. Save the updated map before continuing.':
+        'New map. Start a new n8n baseline if you previously used different aliases.';
+      get('private').hidden=false;
+      evaluate(converted.input);
+    }catch(err){
+      if(start===revision)say(err.message,true);
+    }finally{
+      if(start===revision)get('check').disabled=false;
+    }
+  }
+  for (const key of [...fields,'mapping'])get(key).addEventListener('change',()=>{
+    reset();get('confirm').checked=false;
+  });
+  for(const key of controls.filter(k=>k!=='mapping'))get(key).addEventListener('input',()=>reset());
+  get('provider').addEventListener('change',changeSource);
+  get('clear').onclick=()=>{reset(true);get('earlier').focus();};
+  get('sample').onclick=()=>{
+    reset(true);sampleMode=true;
+    if(source()){
+      get('date0').value='2026-11-02';get('date1').value='2026-11-09';
+      get('count0').value=get('count1').value='2';get('confirm').checked=true;
+      controls.forEach(k=>get(k).disabled=true);
+      label('earlier','earlier.json');label('later','later.json');
+    }else{
+      label('earlier','past.csv');label('later','changed.csv');
+    }
+    get('clear').hidden=false;check();
+  };
+  get('check').onclick=check;
+  get('copy').onclick=async()=>{
+    if(!ready)return;
+    const start=revision;
+    try{
+      await navigator.clipboard.writeText(ready);
+      if(revision===start)get('notice').textContent='JSON copied. Nothing was sent to Apify.';
+    }catch{
+      if(revision===start){
+        get('notice').textContent='Clipboard unavailable. Select the JSON below or save the file.';
+        get('json').parentElement.open=true; get('json').focus();
+      }
+    }
+  };
+  get('save').onclick=()=>{if(ready)download(ready,'watchlist-input.json','application/json');};
+  get('saveMap').onclick=()=>{if(converted)download(converted.map,'PRIVATE-'+get('provider').value+'-map-'+get('date1').value+'.json','application/json');};
+  get('weekCSV').onclick=()=>{if(converted)download(converted.sheets[1],'Watchlist-'+get('date1').value+'.csv','text/csv');};
+  for(const [i,id] of ['pastFile','currentFile'].entries())get(id).onclick=()=>source()?
+    download(exampleExports(source().shape)[i],fields[i]+'.json','application/json'):
+    download(samples[i],i?'changed.csv':'past.csv','text/csv');
+  get('workflow').onclick=()=>{
+    download(Uint8Array.from(atob(workflowBytes),c=>c.charCodeAt(0)),'Bag-Shi-Watchlist.zip','application/zip');
+    get('downloadNote').hidden=false;
+    get('downloadNote').textContent='The ZIP includes a setup guide, two fictional exports and an inactive workflow. The manual demo is free. Only enable weekly purchases after reviewing the cost.';
+  };
+  window.addEventListener('pagehide',()=>reset(true));
+  changeSource();
+})(function prepareWatchlist(previousText, currentText) {
+  const fields = ['id', 'askingPrice', 'cashFlow', 'status', 'asOf', 'expectedRows'];
+
+  function snapshot(text, side) {
+    function fail(message, line) {
+      throw Error(side + (line ? ' line ' + line : '') + ' ' + message);
+    }
+    if (typeof text !== 'string' || !text.length) fail('needs a CSV header and at least one listing.');
+    // Even 500 fully quoted rows with maximum-length fields fit under this bound.
+    if (text.length > 128000) fail('is too large. Use up to 500 short rows.');
+    const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/);
+    while (lines.length && lines.at(-1) === '') lines.pop();
+    if (lines.length < 2 || lines.length > 501) fail('needs 1 to 500 listings below the header.');
+
+    // No supported cell can contain a comma, quotation mark or newline.
+    // Accept plain cells and whole-cell quotes, rejecting anything more complex.
+    function cells(line, number) {
+      if (line.length > 256) fail('is too long. Check the CSV format.', number);
+      return line.split(',').map(value => {
+        if (!value.includes('"')) return value;
+        if (!/^"[^"]*"$/.test(value)) fail('has invalid quotes or an embedded comma.', number);
+        return value.slice(1, -1);
+      });
+    }
+    const headers = cells(lines[0], 1);
+    if (new Set(headers).size !== headers.length) fail('has a duplicate header.');
+    if (headers.some(k => !fields.includes(k))) fail('has an unknown column. Use the sample headers.');
+    if (!headers.includes('id') || !headers.includes('askingPrice')) fail('needs id and askingPrice columns.');
+    const ids = new Set();
+    const rows = [];
+    let asOf;
+    for (let i = 1; i < lines.length; i++) {
+      const line = i + 1;
+      const values = cells(lines[i], line);
+      if (values.length !== headers.length) fail('needs one cell per header. Keep commas for empty cells.', line);
+      const row = Object.fromEntries(headers.map((key, index) => [key, values[index]]));
+      if (row.expectedRows !== undefined && row.expectedRows !== String(lines.length - 1)) {
+        fail('needs expectedRows to match the full export count on every row.', line);
+      }
+      if (row.asOf !== undefined) {
+        if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(row.asOf) || row.asOf.startsWith('0000') ||
+            !Number.isFinite(Date.parse(row.asOf)) || new Date(row.asOf).toISOString().slice(0, 10) !== row.asOf) {
+          fail('needs a real asOf date in YYYY-MM-DD format.', line);
+        }
+        if (asOf && row.asOf !== asOf) fail('has a different asOf date. Use one export date per file.', line);
+        asOf = row.asOf;
+      }
+      const {id, status} = row;
+      if (!/^[A-Za-z][A-Za-z0-9_-]{0,47}$/.test(id) || /\d(?:-?\d){9}/.test(id)) {
+        fail('needs a short anonymous id such as A01. Remove contacts and links.', line);
+      }
+      if (ids.has(id)) fail('has a duplicate id. Keep one row per listing.', line);
+      ids.add(id);
+      const listing = {id};
+      for (const key of ['askingPrice', 'cashFlow']) {
+        if (key === 'cashFlow' && !row[key]) continue;
+        const value = Number(row[key]);
+        if (!/^\d{1,11}(?:\.\d{1,2})?$/.test(row[key]) || value <= 0 || value > 1e10) {
+          fail('needs ' + key + ' in plain USD from 0.01 to 10000000000 with up to two decimals.', line);
+        }
+        listing[key] = value;
+      }
+      if (status) {
+        if (!/^[A-Za-z][A-Za-z -]{0,39}$/.test(status)) {
+          fail('needs a short status using letters, spaces and hyphens, or a blank cell.', line);
+        }
+        listing.status = status.trim();
+      }
+      rows.push(listing);
+    }
+    return {rows, ids, asOf};
+  }
+
+  const previous = snapshot(previousText, 'Previous');
+  const current = snapshot(currentText, 'Current');
+  if (previous.asOf && current.asOf && previous.asOf >= current.asOf) {
+    throw Error('The current asOf date must be later than the previous date.');
+  }
+  if (!current.rows.some(row => previous.ids.has(row.id))) {
+    throw Error('No shared listing IDs. Check the watchlist and match at least one id exactly.');
+  }
+  return {previous: previous.rows, current: current.rows};
+},["asOf,expectedRows,id,askingPrice,cashFlow,status\n2026-11-30,4,A01,600000,150000,Active\n2026-11-30,4,B02,350000,,\n2026-11-30,4,C03,480000,120000,\n2026-11-30,4,D04,210000,,Active\n","asOf,expectedRows,id,askingPrice,cashFlow,status\n2026-12-07,4,A01,540000,120000,Pending\n2026-12-07,4,C03,480000,160000,\n2026-12-07,4,D04,210000,,Active\n2026-12-07,4,E05,92000,,\n"],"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",{"shahidirfan":{"shape":"flat","fields":"source, listing_category, listing_id, price, cash_flow"},"parsebird":{"shape":"flat","fields":"source, listing_category, listing_id, price, cash_flow"},"fatihtahta":{"shape":"nested","fields":"record_type, record_id, pricing, financials"},"scrapesage":{"shape":"established","fields":"listingType, listingId, currency, askingPrice, cashFlow"},"abotapi":{"shape":"simple","fields":"listingType, id, askingPrice, cashFlow"},"memo23":{"shape":"memo","fields":"listingTypeId, listNumber, price, cashFlow"}},function exampleExports(shape) {
+  function row(id,price,flow) {
+    switch(shape) {
+      case 'flat': return {source:'bizbuysell',listing_category:'business',listing_id:id,price,cash_flow:flow};
+      case 'nested': return {record_type:'business_listing',record_id:String(id),pricing:{asking_price:price},financials:{cash_flow:flow}};
+      case 'established': return {listingType:'Established Business',listingId:id,currency:'USD',askingPrice:price,cashFlow:flow};
+      case 'simple': return {listingType:'established',id:String(id),askingPrice:price,cashFlow:flow};
+      case 'memo': return {listingTypeId:40,listNumber:id,price,cashFlow:flow};
+      default: throw Error('Choose a supported source.');
+    }
+  }
+  const stable=row(8000002,350000,null);
+  return [[row(8000001,600000,150000),stable],[stable,row(8000001,540000,120000)]].map(rows=>JSON.stringify(rows,null,2));
+},function convertExports(texts,options,definitions,prepare) {
+  const {provider,dates,counts,confirmed,priorMap,asOf}=options;
+  const check=(ok,message)=>{if(!ok)throw Error(message)};
+  const record=x=>x && typeof x==='object' && !Array.isArray(x);
+  const validDate=s=>typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !s.startsWith('0000') &&
+    Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10)===s;
+  const validId=s=>typeof s==='string' && /^\d{1,9}$/.test(s) && !/^0+$/.test(s);
+  const numeric=n=>Number.isSafeInteger(n)&&n>0&&n<1e9;
+  const amount=v=>Number.isFinite(v)&&v>0&&v<=1e10&&Math.round(v*100)/100===v;
+  check(Object.hasOwn(definitions,provider),'Choose a supported source.');
+  const shape=definitions[provider].shape;
+  check(confirmed===true,'Confirm both complete exports cover the same watchlist and accounting basis.');
+  check(Array.isArray(dates)&&dates.length===2&&dates.every(validDate)&&dates[0]<dates[1]&&
+    validDate(asOf)&&dates[1]<=asOf,'Enter two actual export dates in order, with no future dates.');
+  check(Array.isArray(counts)&&counts.length===2&&counts.every(n=>Number.isInteger(n)&&n>=1&&n<=500),
+    'Enter the source dataset totals, from 1 to 500 listings per file.');
+  check(Array.isArray(texts)&&texts.length===2,'Select both JSON exports.');
+  function decode(text,limit,label) {
+    check(typeof text==='string' && text.length<=limit,label+' is too large.');
+    try{return JSON.parse(text.replace(/^\uFEFF/,''));}
+    catch{throw Error(label+' needs valid UTF-8 JSON.');}
+  }
+  const aliases=new Map(),used=new Set();
+  if(priorMap!=null){
+    const m=decode(priorMap,1_000_000,'ID map');
+    const problem='Choose the last unmodified ID map from this same source and watchlist.';
+    check(record(m)&&Object.keys(m).length===4&&m.format==='bag-shi-watchlist-v1'&&m.provider===provider&&
+      validDate(m.through)&&m.through<=dates[0]&&Array.isArray(m.entries)&&m.entries.length>0&&m.entries.length<=10000,problem);
+    for(const pair of m.entries){
+      check(Array.isArray(pair)&&pair.length===2&&validId(pair[0])&&typeof pair[1]==='string'&&
+        /^B-[A-Z]{10}$/.test(pair[1])&&!aliases.has(pair[0])&&!used.has(pair[1]),problem);
+      aliases.set(pair[0],pair[1]);used.add(pair[1]);
+    }
+  }
+  // No deterministic encoding of source identifiers in paid input.
+  function alias(id) {
+    if(aliases.has(id))return aliases.get(id);
+    check(aliases.size<10000,'ID map full. Start a separate watchlist and baseline.');
+    let name;
+    do {
+      const bytes=crypto.getRandomValues(new Uint8Array(10));
+      name='B-'+Array.from(bytes,b=>String.fromCharCode(65+b%26)).join('');
+    }while(used.has(name));
+    aliases.set(id,name);used.add(name);
+    return name;
+  }
+  function project(row,index,side) {
+    const label=side+' row '+(index+1);
+    const wrong=label+' does not match the selected business listing format. Exclude franchises, ads and partial records.';
+    check(record(row),wrong);
+    check(!Object.hasOwn(row,'currency')||row.currency==='USD',label+' needs USD currency.');
+    let id,price,flow;
+    switch(shape) {
+      case 'flat':
+        check((!Object.hasOwn(row,'source')||row.source==='bizbuysell') &&
+          row.listing_category==='business'&&numeric(row.listing_id),wrong);
+        id=String(row.listing_id); price=row.price; flow=row.cash_flow; break;
+      case 'nested':
+        check(row.record_type==='business_listing'&&validId(row.record_id)&&record(row.pricing)&&
+          (row.financials==null||record(row.financials)),wrong);
+        check(row.pricing.currency==null||row.pricing.currency==='USD',label+' needs USD currency.');
+        id=row.record_id; price=row.pricing.asking_price; flow=row.financials?.cash_flow; break;
+      case 'established':
+        check(row.listingType==='Established Business'&&numeric(row.listingId)&&row.currency==='USD',wrong);
+        id=String(row.listingId); price=row.askingPrice; flow=row.cashFlow; break;
+      case 'simple':
+        check(row.listingType==='established'&&validId(row.id),wrong);
+        id=row.id; price=row.askingPrice; flow=row.cashFlow; break;
+      case 'memo':
+        check(row.listingTypeId===40&&numeric(row.listNumber)&&
+          (row.specificId==null||row.specificId===row.listNumber),wrong);
+        id=String(row.listNumber); price=row.price; flow=row.cashFlow; break;
+      default: throw Error(wrong);
+    }
+    check(amount(price),label+' needs a positive numeric asking price in USD.');
+    check(flow==null||amount(flow),label+' needs positive numeric annual cash flow or a blank field. Verify zeros at the source.');
+    return {id,price,flow};
+  }
+  const snapshots=texts.map((text,i)=>{
+    const side=i?'Later':'Earlier',data=decode(text,16_000_000,side+' export');
+    check(Array.isArray(data)&&data.length===counts[i],side+' export must be a JSON array matching the independent source count.');
+    const rows=data.map((row,j)=>project(row,j,side));
+    check(new Set(rows.map(r=>r.id)).size===rows.length,side+' export repeats a listing ID. Remove duplicates at the source.');
+    return rows;
+  });
+  if(priorMap!=null)check(snapshots[0].some(row=>aliases.has(row.id)),'No earlier IDs match this map. Verify the previous week and watchlist.');
+  const sheets=snapshots.map((rows,i)=>['asOf,expectedRows,id,askingPrice,cashFlow,status',
+    ...rows.map(r=>[dates[i],counts[i],alias(r.id),r.price,r.flow??'',''].join(','))].join('\n')+'\n');
+  const input=prepare(...sheets);
+  return {input,sheets,map:JSON.stringify({format:'bag-shi-watchlist-v1',provider,through:dates[1],entries:[...aliases]},null,2)+'\n'};
+});</script>
+</body></html>

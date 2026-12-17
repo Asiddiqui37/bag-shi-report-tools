@@ -1,0 +1,26 @@
+{
+  "previous": [
+    {
+      "id": "A",
+      "askingPrice": 360000,
+      "cashFlow": 90000
+    },
+    {
+      "id": "B",
+      "askingPrice": 360000,
+      "cashFlow": 90000
+    }
+  ],
+  "current": [
+    {
+      "id": "A",
+      "askingPrice": 324000,
+      "cashFlow": 108000
+    },
+    {
+      "id": "B",
+      "askingPrice": 324000,
+      "cashFlow": 72000
+    }
+  ]
+}
