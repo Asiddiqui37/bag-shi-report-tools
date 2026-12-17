@@ -1,5 +1,7 @@
 # Compare BizBuySell exports by price and cash flow
 
+[Watchlist starter](#try-the-free-offline-watchlist-tool) · [TikTok Shop commission worksheet](shop-ads/README.md) · [Shopify review comparison](reviews/README.md)
+
 A business just dropped its asking price by **$60,000**. Each dollar of reported annual cash flow now costs **12.5% more**. What changed?
 
 | Fictional listing | Earlier | Later | Change |
@@ -41,3 +43,14 @@ The higher multiple tells you which cash flow change to investigate. It cannot e
 ### Next week
 
 Keep the later snapshot and alias map privately. Pair that snapshot with the next complete export. Reuse the same aliases, review any missing records and compare only when the data warrants it. A listing disappearing from a file does not establish a sale.
+
+## More free worksheets and example datasets
+
+Each guide includes fictional JSON inputs and the corresponding results. You can check the examples without opening an account.
+
+| Decision | Free guide | Optional Apify report |
+| --- | --- | ---: |
+| How much can I spend on ads and keep a 20% margin? | [TikTok Shop commission and ad cost worksheet](shop-ads/README.md) | $0.25 per completed report |
+| Did shared reviews hide a problem with one product? | [Compare Shopify reviews by original product](reviews/README.md) | $0.15 per completed report |
+
+All examples are fictional. Bag Shi is independent of the marketplaces and data providers mentioned here. Use only data you are allowed to process. Keep real exports, costs, alias maps and credentials off GitHub.

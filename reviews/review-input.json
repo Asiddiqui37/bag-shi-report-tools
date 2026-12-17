@@ -1,0 +1,406 @@
+{
+  "before": [
+    {
+      "sku": "SKU-01",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    }
+  ],
+  "after": [
+    {
+      "sku": "SKU-01",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-01",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 2,
+      "text": "The clasp arrived broken."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    },
+    {
+      "sku": "SKU-02",
+      "rating": 5,
+      "text": "Easy to carry."
+    }
+  ]
+}

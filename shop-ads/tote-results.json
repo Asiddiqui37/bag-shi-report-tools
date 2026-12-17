@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "checked": 4,
+    "flagged": 4,
+    "passed": 0,
+    "plan_misses": 4,
+    "half_misses": 2,
+    "no_room": 0
+  },
+  "exceptions": [
+    {
+      "sku": "TOTE-01",
+      "reason": "plan",
+      "target_margin_pct": 20,
+      "max_rate_pct": 11.2,
+      "plan": {
+        "rate_pct": 12,
+        "profit_usd": 7.606,
+        "margin_pct": 19.207071,
+        "gap_usd": -0.314,
+        "below_target": true
+      },
+      "half": {
+        "rate_pct": 7.5,
+        "profit_usd": 9.388,
+        "margin_pct": 23.707071,
+        "gap_usd": 1.468,
+        "below_target": false
+      }
+    },
+    {
+      "sku": "TOTE-646",
+      "reason": "plan",
+      "target_margin_pct": 20,
+      "max_rate_pct": 7.52,
+      "plan": {
+        "rate_pct": 12,
+        "profit_usd": 6.146,
+        "margin_pct": 15.520202,
+        "gap_usd": -1.774,
+        "below_target": true
+      },
+      "half": {
+        "rate_pct": 7.5,
+        "profit_usd": 7.928,
+        "margin_pct": 20.020202,
+        "gap_usd": 0.008,
+        "below_target": false
+      }
+    },
+    {
+      "sku": "TOTE-647",
+      "reason": "both",
+      "target_margin_pct": 20,
+      "max_rate_pct": 7.49,
+      "plan": {
+        "rate_pct": 12,
+        "profit_usd": 6.136,
+        "margin_pct": 15.494949,
+        "gap_usd": -1.784,
+        "below_target": true
+      },
+      "half": {
+        "rate_pct": 7.5,
+        "profit_usd": 7.918,
+        "margin_pct": 19.994949,
+        "gap_usd": -0.002,
+        "below_target": true
+      }
+    },
+    {
+      "sku": "TOTE-650",
+      "reason": "both",
+      "target_margin_pct": 20,
+      "max_rate_pct": 7.41,
+      "plan": {
+        "rate_pct": 12,
+        "profit_usd": 6.106,
+        "margin_pct": 15.419192,
+        "gap_usd": -1.814,
+        "below_target": true
+      },
+      "half": {
+        "rate_pct": 7.5,
+        "profit_usd": 7.888,
+        "margin_pct": 19.919192,
+        "gap_usd": -0.032,
+        "below_target": true
+      }
+    }
+  ]
+}
