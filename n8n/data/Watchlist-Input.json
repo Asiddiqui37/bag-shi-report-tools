@@ -1,0 +1,46 @@
+{
+  "previous": [
+    {
+      "id": "A01",
+      "askingPrice": 600000,
+      "cashFlow": 150000,
+      "status": "Active"
+    },
+    {
+      "id": "B02",
+      "askingPrice": 350000
+    },
+    {
+      "id": "C03",
+      "askingPrice": 480000,
+      "cashFlow": 120000
+    },
+    {
+      "id": "D04",
+      "askingPrice": 210000,
+      "status": "Active"
+    }
+  ],
+  "current": [
+    {
+      "id": "A01",
+      "askingPrice": 540000,
+      "cashFlow": 120000,
+      "status": "Pending"
+    },
+    {
+      "id": "C03",
+      "askingPrice": 480000,
+      "cashFlow": 160000
+    },
+    {
+      "id": "D04",
+      "askingPrice": 210000,
+      "status": "Active"
+    },
+    {
+      "id": "E05",
+      "askingPrice": 92000
+    }
+  ]
+}

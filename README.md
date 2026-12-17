@@ -1,6 +1,6 @@
 # Compare BizBuySell exports by price and cash flow
 
-[Watchlist starter](#try-the-free-offline-watchlist-tool) · [TikTok Shop commission worksheet](shop-ads/README.md) · [Shopify review comparison](reviews/README.md)
+[Watchlist starter](#try-the-free-offline-watchlist-tool) · [TikTok Shop commission worksheet](shop-ads/README.md) · [Shopify review comparison](reviews/README.md) · [Three free n8n workflows](n8n/README.md)
 
 A business just dropped its asking price by **$60,000**. Each dollar of reported annual cash flow now costs **12.5% more**. What changed?
 

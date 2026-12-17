@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "checked": 5,
+    "flagged": 4,
+    "passed": 1,
+    "plan_misses": 3,
+    "half_misses": 2,
+    "no_room": 1
+  },
+  "exceptions": [
+    {
+      "sku": "TOTE-01",
+      "reason": "plan",
+      "target_margin_pct": 20,
+      "max_rate_pct": 11.2,
+      "plan": {
+        "rate_pct": 12,
+        "profit_usd": 7.606,
+        "margin_pct": 19.207071,
+        "gap_usd": -0.314,
+        "below_target": true
+      },
+      "half": {
+        "rate_pct": 7.5,
+        "profit_usd": 9.388,
+        "margin_pct": 23.707071,
+        "gap_usd": 1.468,
+        "below_target": false
+      }
+    },
+    {
+      "sku": "RING-03",
+      "reason": "no_room",
+      "target_margin_pct": 10,
+      "max_rate_pct": null,
+      "plan": {
+        "rate_pct": 6,
+        "profit_usd": -3.1176,
+        "margin_pct": -18.645933,
+        "gap_usd": -4.7896,
+        "below_target": true
+      },
+      "half": {
+        "rate_pct": 7,
+        "profit_usd": -3.2848,
+        "margin_pct": -19.645933,
+        "gap_usd": -4.9568,
+        "below_target": true
+      }
+    },
+    {
+      "sku": "BAG-04",
+      "reason": "half",
+      "target_margin_pct": 20,
+      "max_rate_pct": 7.4,
+      "plan": {
+        "rate_pct": 6,
+        "profit_usd": 11.4196,
+        "margin_pct": 21.401049,
+        "gap_usd": 0.7476,
+        "below_target": false
+      },
+      "half": {
+        "rate_pct": 14,
+        "profit_usd": 7.1508,
+        "margin_pct": 13.401049,
+        "gap_usd": -3.5212,
+        "below_target": true
+      }
+    },
+    {
+      "sku": "BASKET-05",
+      "reason": "plan",
+      "target_margin_pct": 20,
+      "max_rate_pct": 18.02,
+      "plan": {
+        "rate_pct": 24,
+        "profit_usd": 7.744,
+        "margin_pct": 14.028986,
+        "gap_usd": -3.296,
+        "below_target": true
+      },
+      "half": {
+        "rate_pct": 10,
+        "profit_usd": 15.472,
+        "margin_pct": 28.028986,
+        "gap_usd": 4.432,
+        "below_target": false
+      }
+    }
+  ]
+}

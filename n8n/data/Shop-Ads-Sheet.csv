@@ -1,0 +1,6 @@
+"period","sku","list_price_usd","seller_discount_usd","unit_cost_usd","inbound_usd","fulfillment_usd","platform_rate_pct","fixed_fee_usd","ads_per_order_usd","refund_rate_pct","loss_per_refund_usd","standard_rate_pct","planned_rate_pct","target_margin_pct","commission_base_usd"
+"rows","TOTE-01","48","4","12.5","1.5","6","7","0.3","5","10","12","15","12","20",""
+"rows","POUCH-02","32","2","9","1","4","6","0.3","4","6","8","20","14","15","28"
+"rows","RING-03","21","2","8","2","5","7","0.3","3","12","10","14","6","10",""
+"rows","BAG-04","58","0","17","2","9","8","0.25","8","8","6","28","6","20",""
+"rows","BASKET-05","64","4","22","1.5","6","6","0.3","3","8","6","20","24","20",""

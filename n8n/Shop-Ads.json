@@ -1,0 +1,402 @@
+{
+  "name": "Check TikTok Shop Ads affiliate commissions against SKU margins",
+  "nodes": [
+    {
+      "id": "b371168c-aead-4888-bf12-880b5aef42ae",
+      "name": "Preview manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "3209af5f-5baf-4db6-b423-3457a5f7c097",
+      "name": "Batch settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        210,
+        160
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"source\": \"EXAMPLE\",\n  \"mode\": \"PREVIEW\",\n  \"expectedRows\": {\n    \"rows\": 5\n  },\n  \"sanitized\": false,\n  \"confirm\": \"\",\n  \"input\": {}\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "04575fc1-114d-42b1-8098-72b179b4383f",
+      "name": "Read Google Sheets?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        430,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c28af619-70d8-4866-a49a-46bd5d22de79",
+              "leftValue": "={{ $json.source }}",
+              "rightValue": "SHEETS",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "29aebd2d-e90d-4189-83c0-d4779fae231b",
+      "name": "Read one sanitized tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_SPREADSHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Input"
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "e4696cf2-dec9-441a-8a37-ac1df27a7572",
+      "name": "Validate and combine",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function validate(items, config, kind, sections, sample, cost, mode) {\n const fail=m=>{throw new Error(m)};\n const expected=config.expectedRows;\n if(!['EXAMPLE','JSON','SHEETS'].includes(config.source))fail('Choose EXAMPLE, JSON or SHEETS.');\n if(!['PREVIEW','LIVE'].includes(config.mode))fail('Mode must be PREVIEW or LIVE.');\n const fields=Object.keys(sample[sections[0]][0]);\n if(kind==='deals') fields.splice(0,fields.length,'id','askingPrice','cashFlow','status');\n if(kind==='margin'&&!fields.includes('commission_base_usd'))fields.push('commission_base_usd');\n let input=config.source==='EXAMPLE'?sample:config.input;\n if(config.source==='SHEETS'){\n   input=Object.fromEntries(sections.map(s=>[s,[]]));\n   for (const item of items){\n     const {period,row_number,...data}=item.json;\n     const key=String(period??'').trim();\n     if(!sections.includes(key))fail('Check period in the sheet. Use '+sections.join(' or '));\n     const row={};\n     for(const [k,v] of Object.entries(data)){\n       if(!fields.includes(k))fail('Unexpected sheet column. Remove extra fields before importing.');\n       if(v===''||v===null||v===undefined)continue;\n       if(['id','sku','status','text'].includes(k))row[k]=String(v).trim();\n       else {if(!/^\\d+(?:\\.\\d+)?$/.test(String(v).trim())) fail('Use plain numbers and 7 for 7%.');row[k]=Number(v)}\n     }\n     input[key].push(row);\n   }\n }\n if(!input||Object.keys(input).length!==sections.length||!sections.every(s=>Array.isArray(input[s])))fail('Expected these arrays only: '+sections.join(', '));\n const skus=new Set(), counts={}, facts={};let aliases=null;\n for(const s of sections){\n  const rows=input[s], ids=new Set(); counts[s]=rows.length;\n  if(rows.length<1||rows.length>(kind==='reviews'?1000:500))fail('Invalid row count in '+s);\n  if(config.source!=='EXAMPLE'&&rows.length!==expected?.[s])fail('Verify expectedRows for '+s+' against the source.');\n  for(const [i,row] of rows.entries()){\n   const error=why=>fail(s+' row '+(i+1)+' — '+why);\n   if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).some(k=>!fields.includes(k)))error('Only template columns are allowed.');\n   if(kind==='deals'){\n     for(const k of ['id','status']){\n       if(k==='status'&&row[k]==null)continue;\n       if(typeof row[k]!=='string'||!row[k].trim()||row[k]!==row[k].trim()||row[k].length>(k==='id'?100:50)||/[\\x00-\\x1f\\x7f-\\x9f@]|https?:|www\\.|^[=+\\-]/i.test(row[k]))error('Use sanitized text aliases for '+k);\n     }\n     for(const k of ['askingPrice','cashFlow']){\n       if(k==='cashFlow'&&row[k]==null)continue;\n       let v=row[k];if(!Number.isFinite(v)||v<=0||v>1e10||Math.round(v*100)/100!==v)error('Check '+k+' in USD.');\n     }\n     if(ids.has(row.id))error('Duplicate listing ID.');ids.add(row.id);\n   } else if(kind==='margin'){\n     if(typeof row.sku!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(row.sku)||ids.has(row.sku.toLowerCase()))error('Supply a unique SKU alias.');\n     ids.add(row.sku.toLowerCase());\n     for(const k of fields){\n       if(k==='sku'||(k==='commission_base_usd'&&row[k]===undefined))continue;\n       let v=row[k];if(!Number.isFinite(v)||v<0||v>(k.endsWith('_pct')?100:1e6)||!/^[0-9]+(?:\\.[0-9]{1,6})?$/.test(String(v)))error('Check '+k+' as a number.');\n     }\n     if(row.refund_rate_pct>=100||row.list_price_usd<=row.seller_discount_usd||row.commission_base_usd<.01)error('Check discount, refund rate or commission base.');\n   } else {\n     if(!Number.isInteger(row.rating)||row.rating<1||row.rating>5)error('Rating must be 1–5.');\n     if(typeof row.text!=='string'||!row.text.trim()||row.text.length>2000||/@|https?:\\/\\/|www\\.|\\d(?:[\\s().+-]*\\d){6}/iu.test(row.text.normalize('NFKC')))error('Use 1–2000 sanitized characters without contacts or long numbers.');\n     const has=Object.hasOwn(row,'sku'); if(aliases===null)aliases=has;\n     if(has!==aliases||has&&(typeof row.sku!=='string'||!/^SKU-[0-9]{1,4}$/.test(row.sku)))error('Use SKU-01 style aliases everywhere or omit everywhere.');\n     if(has)skus.add(row.sku);if(skus.size>50)error('Use at most 50 product aliases.');\n   }\n  }\n  if(kind==='reviews')facts[s+'LowRatings']=rows.filter(r=>r.rating<=2).length;\n }\n if(kind==='deals'){\n  const ids=new Map(input.previous.map(r=>[r.id,r]));\n  facts.matched=input.current.filter(r=>ids.has(r.id)).length;\n  facts.priceCuts=input.current.filter(r=>r.askingPrice<ids.get(r.id)?.askingPrice).length;\n  if(!facts.matched)fail('No shared IDs. Verify that the snapshots use the same aliases.');\n }\n if(kind==='margin')facts.proposalsAboveHalf=input.rows.filter(r=>r.planned_rate_pct>r.standard_rate_pct/2).length;\n if(kind==='reviews')facts.productAliases=skus.size;\n let size=0;for(const c of JSON.stringify(input)){const p=c.codePointAt(0);size+=p<128?1:p<2048?2:p<65536?3:4}\n if(size>6000000)fail('Input exceeds 6 MB.');\n const live=config.mode==='LIVE';\n if(live){\n  const canonical=x=>JSON.stringify(sections.map(s=>x[s].map(r=>JSON.stringify(Object.entries(r).sort(([a],[b])=>a.localeCompare(b)))).sort()));\n  if(config.source==='EXAMPLE'||canonical(input)===canonical(sample))fail('Paid sample blocked. Use PREVIEW.');\n  if(config.confirm!=='RUN '+cost||config.sanitized!==true)fail('Confirm the quoted batch price and sanitize all data before opting in.');\n }\n return [{json:{source:config.source,live,counts,facts,...(live?{batch:input}:{})}}];\n}\nreturn validate($input.all(), $(\"Batch settings\").first().json, \"margin\",[\"rows\"],{\"rows\":[{\"sku\":\"TOTE-01\",\"list_price_usd\":48,\"seller_discount_usd\":4,\"unit_cost_usd\":12.5,\"inbound_usd\":1.5,\"fulfillment_usd\":6,\"platform_rate_pct\":7,\"fixed_fee_usd\":0.3,\"ads_per_order_usd\":5,\"refund_rate_pct\":10,\"loss_per_refund_usd\":12,\"standard_rate_pct\":15,\"planned_rate_pct\":12,\"target_margin_pct\":20},{\"sku\":\"POUCH-02\",\"list_price_usd\":32,\"seller_discount_usd\":2,\"unit_cost_usd\":9,\"inbound_usd\":1,\"fulfillment_usd\":4,\"platform_rate_pct\":6,\"fixed_fee_usd\":0.3,\"ads_per_order_usd\":4,\"refund_rate_pct\":6,\"loss_per_refund_usd\":8,\"standard_rate_pct\":20,\"planned_rate_pct\":14,\"target_margin_pct\":15,\"commission_base_usd\":28},{\"sku\":\"RING-03\",\"list_price_usd\":21,\"seller_discount_usd\":2,\"unit_cost_usd\":8,\"inbound_usd\":2,\"fulfillment_usd\":5,\"platform_rate_pct\":7,\"fixed_fee_usd\":0.3,\"ads_per_order_usd\":3,\"refund_rate_pct\":12,\"loss_per_refund_usd\":10,\"standard_rate_pct\":14,\"planned_rate_pct\":6,\"target_margin_pct\":10},{\"sku\":\"BAG-04\",\"list_price_usd\":58,\"seller_discount_usd\":0,\"unit_cost_usd\":17,\"inbound_usd\":2,\"fulfillment_usd\":9,\"platform_rate_pct\":8,\"fixed_fee_usd\":0.25,\"ads_per_order_usd\":8,\"refund_rate_pct\":8,\"loss_per_refund_usd\":6,\"standard_rate_pct\":28,\"planned_rate_pct\":6,\"target_margin_pct\":20},{\"sku\":\"BASKET-05\",\"list_price_usd\":64,\"seller_discount_usd\":4,\"unit_cost_usd\":22,\"inbound_usd\":1.5,\"fulfillment_usd\":6,\"platform_rate_pct\":6,\"fixed_fee_usd\":0.3,\"ads_per_order_usd\":3,\"refund_rate_pct\":8,\"loss_per_refund_usd\":6,\"standard_rate_pct\":20,\"planned_rate_pct\":24,\"target_margin_pct\":20}]},\"$0.25\");"
+      }
+    },
+    {
+      "id": "bf301d64-cc61-4bf6-bfba-04bbaabd6a7f",
+      "name": "Paid run approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fb919170-371c-411a-a1a1-fcdc41386646",
+              "leftValue": "={{ $json.live ? \"YES\" : \"NO\" }}",
+              "rightValue": "YES",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "913caf8e-901a-4e95-b883-14be45cf89e5",
+      "name": "One Apify report $0.25",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1390,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/siddiquiswager~shop-ads-commission-margin-check/run-sync-get-dataset-items?maxTotalChargeUsd=0.25&timeout=90&limit=2",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.batch }}",
+        "options": {
+          "timeout": 125000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "retryOnFail": false,
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "120983df-9e43-49f0-832b-10838bd873a1",
+      "name": "Free preview",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1390,
+        340
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function formatReport(out,kind,tag,mode){\n if(!out?.summary||typeof out.summary!=='object')throw Error('Unexpected report. Review the existing run in Apify. Do not retry.');\n let alerts=[],details;\n if(kind==='deals'){\n  details=out.differences;alerts=details.filter(r=>r.multipleEffects?.priceCutWithHigherMultiple).map(r=>({id:r.id,oldMultiple:r.multiple.previous,newMultiple:r.multiple.current,changeUSD:r.askingPrice.delta}));\n }else if(kind==='margin'){\n  details=out.exceptions;alerts=details.map(r=>({sku:r.sku,reason:r.reason,ceiling:r.max_rate_pct,margin:r.plan.margin_pct,planGapUSD:r.plan.gap_usd}));\n }else{\n  details=out.bySku||out.themes;\n  alerts=[...out.themes.filter(t=>t.signal==='rising').map(t=>({scope:'overall',theme:t.theme,changePer100:t.changePer100})),...(out.bySku||[]).flatMap(r=>r.themes.filter(t=>t.signal==='rising').map(t=>({scope:r.sku,theme:t.theme,changePer100:t.changePer100,hidden:r.hiddenRises.includes(t.theme)})))];\n }\n if(!Array.isArray(details))throw Error('Unexpected output. Inspect this run in Apify before continuing.');\n return [{json:{mode,product:tag,action:alerts.length?'Check flagged rows':'No priority flags. Check coverage and sample sizes.',alertCount:alerts.length,alerts,summary:out.summary,report:out}}];\n}\nconst x=$input.first().json;\nif(x.source!==\"EXAMPLE\")return [{json:{mode:\"PREVIEW — NO APIFY RUN\",counts:x.counts,checks:x.facts,next:\"Review these totals and remove all private fields. The full analysis is optional.\"}}];\nreturn formatReport({\"summary\":{\"checked\":5,\"flagged\":4,\"passed\":1,\"plan_misses\":3,\"half_misses\":2,\"no_room\":1},\"exceptions\":[{\"sku\":\"TOTE-01\",\"reason\":\"plan\",\"target_margin_pct\":20,\"max_rate_pct\":11.2,\"plan\":{\"rate_pct\":12,\"profit_usd\":7.606,\"margin_pct\":19.207071,\"gap_usd\":-0.314,\"below_target\":true},\"half\":{\"rate_pct\":7.5,\"profit_usd\":9.388,\"margin_pct\":23.707071,\"gap_usd\":1.468,\"below_target\":false}},{\"sku\":\"RING-03\",\"reason\":\"no_room\",\"target_margin_pct\":10,\"max_rate_pct\":null,\"plan\":{\"rate_pct\":6,\"profit_usd\":-3.1176,\"margin_pct\":-18.645933,\"gap_usd\":-4.7896,\"below_target\":true},\"half\":{\"rate_pct\":7,\"profit_usd\":-3.2848,\"margin_pct\":-19.645933,\"gap_usd\":-4.9568,\"below_target\":true}},{\"sku\":\"BAG-04\",\"reason\":\"half\",\"target_margin_pct\":20,\"max_rate_pct\":7.4,\"plan\":{\"rate_pct\":6,\"profit_usd\":11.4196,\"margin_pct\":21.401049,\"gap_usd\":0.7476,\"below_target\":false},\"half\":{\"rate_pct\":14,\"profit_usd\":7.1508,\"margin_pct\":13.401049,\"gap_usd\":-3.5212,\"below_target\":true}},{\"sku\":\"BASKET-05\",\"reason\":\"plan\",\"target_margin_pct\":20,\"max_rate_pct\":18.02,\"plan\":{\"rate_pct\":24,\"profit_usd\":7.744,\"margin_pct\":14.028986,\"gap_usd\":-3.296,\"below_target\":true},\"half\":{\"rate_pct\":10,\"profit_usd\":15.472,\"margin_pct\":28.028986,\"gap_usd\":4.432,\"below_target\":false}}]},\"margin\",\"Shop-Ads\",\"EXAMPLE — SAVED RESULT, NO APIFY RUN\");"
+      }
+    },
+    {
+      "id": "524635a1-7a85-440d-b366-1c663e0b50e3",
+      "name": "Rank the findings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function formatReport(out,kind,tag,mode){\n if(!out?.summary||typeof out.summary!=='object')throw Error('Unexpected report. Review the existing run in Apify. Do not retry.');\n let alerts=[],details;\n if(kind==='deals'){\n  details=out.differences;alerts=details.filter(r=>r.multipleEffects?.priceCutWithHigherMultiple).map(r=>({id:r.id,oldMultiple:r.multiple.previous,newMultiple:r.multiple.current,changeUSD:r.askingPrice.delta}));\n }else if(kind==='margin'){\n  details=out.exceptions;alerts=details.map(r=>({sku:r.sku,reason:r.reason,ceiling:r.max_rate_pct,margin:r.plan.margin_pct,planGapUSD:r.plan.gap_usd}));\n }else{\n  details=out.bySku||out.themes;\n  alerts=[...out.themes.filter(t=>t.signal==='rising').map(t=>({scope:'overall',theme:t.theme,changePer100:t.changePer100})),...(out.bySku||[]).flatMap(r=>r.themes.filter(t=>t.signal==='rising').map(t=>({scope:r.sku,theme:t.theme,changePer100:t.changePer100,hidden:r.hiddenRises.includes(t.theme)})))];\n }\n if(!Array.isArray(details))throw Error('Unexpected output. Inspect this run in Apify before continuing.');\n return [{json:{mode,product:tag,action:alerts.length?'Check flagged rows':'No priority flags. Check coverage and sample sizes.',alertCount:alerts.length,alerts,summary:out.summary,report:out}}];\n}\nconst rows=$input.all(); if(rows.length!==1)throw Error(\"Unexpected report count. Check Apify before retrying.\");\nreturn formatReport(rows[0].json,\"margin\",\"Shop-Ads\",\"LIVE — COMPLETED REPORT\");"
+      }
+    },
+    {
+      "id": "b81d0a28-292d-4f7e-a961-dd3b026c8082",
+      "name": "Summary and alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        180
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "a0d1012f-66cc-4716-8d32-3250704a6e13",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -525,
+        -200
+      ],
+      "parameters": {
+        "content": "## Check TikTok Shop Ads affiliate commissions against SKU margins\n\nCheck proposed commissions before applying them. In the example, TOTE-01 can afford 11.20% at a 20% margin target. Verify permitted rates in Seller Center. Enter 12 for 12%.\n\n### Free first run\nExecute the whole workflow. The manual example uses fictional inputs and a saved report. No credentials or paid calls are needed.\n\n### Your data\nIn Batch settings choose JSON and replace input with one object, or choose SHEETS and connect a sanitized tab named Input. Set expectedRows from your source. Keep PREVIEW for validation. Review the counts in Summary and alerts.\n\n### Optional paid comparison\nAttach an Apify Bearer credential only in the HTTP node. Set sanitized to true, mode to LIVE and confirm to RUN $0.25 for one execution. Then restore PREVIEW and clear confirm. A completed report costs $0.25, even with no flags. Each new execution can charge again. The publisher may earn from paid runs. A timeout can still mean a purchase. Inspect the existing run before any retry.",
+        "width": 460,
+        "height": 775,
+        "color": 1
+      }
+    },
+    {
+      "id": "d6da2d20-d73c-4aa6-86d9-1bbebc285ab5",
+      "name": "Input guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ],
+      "parameters": {
+        "content": "### One row per record\nThe combined Sheet uses period values rows. Use plain numbers and preserve leading zeros in aliases. Replace all sample rows. Keep the sheet private. Skip Google entirely in JSON mode.",
+        "width": 824,
+        "height": 176,
+        "color": 7
+      }
+    },
+    {
+      "id": "f0d9cddb-1bec-419c-ab86-2d674b2d77b5",
+      "name": "Checks",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        863,
+        -260
+      ],
+      "parameters": {
+        "content": "### Validate once\nStop on invalid rows or incomplete counts. Only the explicit paid path sends a single combined batch to Apify.",
+        "width": 460,
+        "height": 176,
+        "color": 7
+      }
+    },
+    {
+      "id": "d6715a7f-96c0-4755-97a1-90df169a1ac0",
+      "name": "Handling results",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1350,
+        -260
+      ],
+      "parameters": {
+        "content": "### One result per run\nReview alertCount and alerts before sending any notifications. The report contains full detail. No messages are sent by this template. Do not retry automatically.",
+        "width": 730,
+        "height": 176,
+        "color": 7
+      }
+    }
+  ],
+  "connections": {
+    "Preview manually": {
+      "main": [
+        [
+          {
+            "node": "Batch settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batch settings": {
+      "main": [
+        [
+          {
+            "node": "Read Google Sheets?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Google Sheets?": {
+      "main": [
+        [
+          {
+            "node": "Read one sanitized tab",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Validate and combine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read one sanitized tab": {
+      "main": [
+        [
+          {
+            "node": "Validate and combine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and combine": {
+      "main": [
+        [
+          {
+            "node": "Paid run approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paid run approved?": {
+      "main": [
+        [
+          {
+            "node": "One Apify report $0.25",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Free preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One Apify report $0.25": {
+      "main": [
+        [
+          {
+            "node": "Rank the findings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank the findings": {
+      "main": [
+        [
+          {
+            "node": "Summary and alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Free preview": {
+      "main": [
+        [
+          {
+            "node": "Summary and alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveExecutionProgress": false,
+    "timezone": "America/Chicago"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "summary": {
+    "previousRows": 4,
+    "currentRows": 4,
+    "matched": 3,
+    "changed": 2,
+    "unchanged": 1,
+    "added": 1,
+    "missing": 1,
+    "ambiguous": 0,
+    "markdowns": 1,
+    "priceCutsWithHigherMultiple": 1,
+    "priceIncreases": 0,
+    "statusChanges": 1,
+    "statusAvailabilityChanges": 0,
+    "cashFlowChanges": 2,
+    "cashFlowAvailabilityChanges": 0,
+    "multipleShifts": 2
+  },
+  "differences": [
+    {
+      "id": "A01",
+      "kind": "changed",
+      "askingPrice": {
+        "previous": 600000,
+        "current": 540000,
+        "delta": -60000,
+        "percent": -10
+      },
+      "status": {
+        "previous": "active",
+        "current": "pending"
+      },
+      "cashFlow": {
+        "previous": 150000,
+        "current": 120000
+      },
+      "multiple": {
+        "previous": 4,
+        "current": 4.5,
+        "delta": 0.5,
+        "direction": "up"
+      },
+      "multipleEffects": {
+        "priceEffect": -0.4,
+        "cashFlowEffect": 0.9,
+        "priceCutWithHigherMultiple": true
+      }
+    },
+    {
+      "id": "B02",
+      "kind": "missing",
+      "askingPrice": 350000,
+      "cashFlow": null,
+      "status": null
+    },
+    {
+      "id": "C03",
+      "kind": "changed",
+      "cashFlow": {
+        "previous": 120000,
+        "current": 160000
+      },
+      "multiple": {
+        "previous": 4,
+        "current": 3,
+        "delta": -1,
+        "direction": "down"
+      },
+      "multipleEffects": {
+        "priceEffect": 0,
+        "cashFlowEffect": -1,
+        "priceCutWithHigherMultiple": false
+      }
+    },
+    {
+      "id": "E05",
+      "kind": "added",
+      "askingPrice": 92000,
+      "cashFlow": null,
+      "status": null
+    }
+  ]
+}
