@@ -50,7 +50,11 @@ Each guide includes fictional JSON inputs and the corresponding results. You can
 
 | Decision | Free guide | Optional Apify report |
 | --- | --- | ---: |
-| How much can I spend on ads and keep a 20% margin? | [TikTok Shop commission and ad cost worksheet](shop-ads/README.md) | $0.25 per completed report |
+| How much can I spend on ads and keep a 20% margin? | [TikTok Shop affiliate commission and ad cost worksheet](shop-ads/README.md) | $0.25 per completed report |
 | Did shared reviews hide a problem with one product? | [Compare Shopify reviews by original product](reviews/README.md) | $0.15 per completed report |
+
+**TikTok Shop sellers.** With a 7.5% commission, a fictional tote meets its target at $6.46 in ad spend per order and falls short at $6.47. [Check all four ad costs](shop-ads/tote-results.json) before rounding the margin.
+
+**Shopify merchants using Judge.me.** Two product pages can display the same reviews. Counting by original product reveals that quality complaints rose from 1 in 20 to 4 in 20 for one design while the total stayed at 5 in 40. [Inspect both months of fictional reviews](reviews/review-input.json).
 
 All examples are fictional. Bag Shi is independent of the marketplaces and data providers mentioned here. Use only data you are allowed to process. Keep real exports, costs, alias maps and credentials off GitHub.
